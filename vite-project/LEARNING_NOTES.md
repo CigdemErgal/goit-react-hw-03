@@ -139,3 +139,87 @@ export default function ContactList() {
 
 ### Adim 1 bitti mi?
 - Evet. Mevcut kod yapisi Adim 1 gereksinimlerini karsiliyor.
+
+## 17) Adim 2 Kontrolu - Isim ile arama
+
+### Odevde istenen (Adim 2)
+- `SearchBox` kontrollu input olmali.
+- Filtre state'i `App` icinde tutulmali.
+- Filtreleme `App` icinde yapilip sonuc `ContactList`e verilmeli.
+- Arama buyuk/kucuk harfe duyarsiz olmali.
+
+### Bizim yaptigimiz
+- `App.jsx` icinde `filter` state'i acildi.
+- `visibleContacts` degiskeniyle `contacts.filter(...)` yazildi.
+- `SearchBox`a `value={filter}` ve `onChange={setFilter}` gecildi.
+- `ContactList`e `contacts={visibleContacts}` verildi.
+- `toLowerCase()` ile case-insensitive filtreleme yapildi.
+
+### Neden boyle yaptik?
+- Filtre state'i parent'ta olunca veri akisi tek yerde toplanir.
+- `SearchBox` sadece girdi alir; listeleme kurali `App`te kalir.
+
+### Adim 2 bitti mi?
+- Evet. Arama kutusuna yazdikca liste anlik guncelleniyor.
+
+## 18) Adim 3 Kontrolu - Kisi ekleme (Formik + Yup + nanoid)
+
+### Odevde istenen (Adim 3)
+- `ContactForm` ile yeni kisi eklenmeli.
+- Her yeni kiside `id`, `name`, `number` olmali.
+- Formik ile form yonetimi yapilmali.
+- Yup ile `required`, `min(3)`, `max(50)` dogrulamasi olmali.
+- Hata mesajlari gosterilmeli.
+
+### Bizim yaptigimiz
+- `ContactForm.jsx` icinde `Formik`, `Form`, `Field`, `ErrorMessage` kullanildi.
+- `ContactSchema` ile Yup dogrulama kurallari tanimlandi.
+- `handleSubmit` icinde `nanoid()` ile `id` uretildi.
+- `onAddContact(newContact)` ile veri `App`e gonderildi.
+- Basarili submit sonrasi `actions.resetForm()` ile form temizlendi.
+- `App.jsx` icinde `addContact` ile yeni kisi state'e eklendi.
+
+### Neden boyle yaptik?
+- Form kurallari tek bir schema'da toplaniyor.
+- Submit akisi standart ve okunur hale geliyor.
+
+### Adim 3 bitti mi?
+- Evet. Formdan yeni kisi ekleniyor ve validasyon calisiyor.
+
+## 19) Adim 4 Kontrolu - Kisi silme
+
+### Odevde istenen (Adim 4)
+- Kisi kartindaki `Delete` butonuyla secilen kisi silinmeli.
+
+### Bizim yaptigimiz
+- `App.jsx` icinde `deleteContact(contactId)` fonksiyonu yazildi.
+- Fonksiyon icinde `filter` ile ilgili id listeden cikarildi.
+- `onDelete` prop'u `App -> ContactList -> Contact` zinciriyle gecildi.
+- `Contact.jsx`te butona `onClick={onDelete}` baglandi.
+
+### Neden boyle yaptik?
+- Silme state degisimi parent'ta yapilirsa veri tutarliligi korunur.
+- Cocuk bilesenler sadece tetikleyici olur.
+
+### Adim 4 bitti mi?
+- Evet. Delete'e basinca kisi listeden kalkiyor.
+
+## 20) Adim 5 Kontrolu - localStorage kaliciligi
+
+### Odevde istenen (Adim 5)
+- Uygulama acilisinda kisiler localStorage'dan okunmali.
+- Ekleme/silme sonrasi liste localStorage'a yazilmali.
+- Sayfa yenilenince veri kaybolmamali.
+
+### Bizim yaptigimiz
+- `STORAGE_KEY` sabiti tanimlandi.
+- `useState` lazy initializer ile ilk acilista localStorage okundu.
+- Kayit yoksa `initialContacts` fallback olarak kullanildi.
+- `useEffect` ile `contacts` degistikce localStorage'a yazildi.
+
+### Neden boyle yaptik?
+- Lazy initializer ilk render'da tek sefer okuma yapar.
+- `useEffect` ile yazma islemi state degisimine baglanir.
+
+### Adim 5 bitti mi?
+- Evet. Sayfa yenilense bile kisi listesi korunuyor.
